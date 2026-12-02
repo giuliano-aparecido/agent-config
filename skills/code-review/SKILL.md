@@ -72,8 +72,8 @@ read-only: the findings report is the whole deliverable.
 | Level | Meaning | Examples |
 |---|---|---|
 | **Blocker** | Must fix before merge | Security issue, broken logic, data loss risk, breaks a public API contract, unguarded irreversible operation |
-| **Major** | Should fix before merge | SRP violation, missing error handling, untested critical path, boundary violation, any comment forbidden by clean-code section 3 (narrating, redundant, too much information, non-local, unit or worked-example, bundled, repeated, commented-out code, a misleading comment, a private docstring that restates the signature), a name that needs a comment, a flag argument, non-exhaustive dispatch over a closed set, removing a suppression directive (`# noqa`, `eslint-disable`, `@ts-ignore`; it re-arms a suppressed error), deleting a comment that carried intent or a warning of consequences |
-| **Minor** | Should fix, non-blocking | Long function, duplication, 4+ arguments, stale comment, magic number |
+| **Major** | Should fix before merge | SRP violation, missing error handling, untested critical path, boundary violation, any comment forbidden by clean-code section 3 (narrating, redundant, too much information, non-local, unit or worked-example, bundled, repeated, commented-out code, a misleading comment, a private docstring that restates the signature), a name that needs a comment, a flag argument, non-exhaustive dispatch over a closed set, removing a suppression directive (`# noqa`, `eslint-disable`, `@ts-ignore`; it re-arms a suppressed error), deleting a comment that carried intent or a warning of consequences, a function over 20 lines of code or a class over 100, any breach of the house nesting rules in clean-code section 2 (in code the diff adds or edits) |
+| **Minor** | Should fix, non-blocking | Duplication, 4+ arguments, stale comment, magic number |
 | **Nit** | Optional | Formatting, consistency, personal preference |
 
 A stale comment (outdated but not wrong in a way that misleads) is Minor. A
