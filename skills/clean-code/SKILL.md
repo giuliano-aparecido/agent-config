@@ -35,6 +35,15 @@ the code you are already changing.
 ## 2. Functions (ch. 3)
 - Small, and do one thing. Check: can you extract another function from it
   with a name that is not a restatement of its body? Then it does more than one thing.
+- *(house)* A function body has at most 20 lines of code. A line of code is a
+  non-blank line that is not a comment or part of a docstring. A multi-line
+  statement counts per physical line, a nested function counts toward its
+  parent, and the signature and decorators are not counted. Test functions
+  follow the same limit.
+- *(house)* The size and nesting limits apply to code the diff adds or edits.
+  A function is judged when the diff touches any of its lines. A class is
+  judged on size only when the diff adds lines to it. Do not flag untouched
+  legacy code.
 - One level of abstraction per function; read top-down (step-down rule).
 - Arguments: zero is best, then one, two, three. Avoid more than three and
   justify any exception; an argument object is one way out.
@@ -46,6 +55,22 @@ the code you are already changing.
 - Nesting stays shallow. Replace a conditional that switches on a type with
   polymorphism. Encapsulate non-trivial conditions in a well-named function and
   prefer positive conditions to negative ones.
+- *(house)* Nesting rules, fixed by extracting a well-named function.
+  "Inside" means at any depth, not only a direct child. An `if/elif/else`
+  chain (or a `match`/`switch`) is one block, and `else if` counts as `elif`.
+  An `if` placed alone inside an `else:` is an `if` inside an `else`, which is
+  forbidden. Sequential `if`s are not nested, and `with` is transparent (the
+  rules apply to what is inside it). `while`, `for`, `foreach`, and `do-while`
+  are loops. `try/except` and `try/catch` are the same, and a `try` block
+  includes its `except`/`catch` and `finally` bodies. Comprehensions,
+  ternaries, and lambdas are expressions, not blocks.
+  - No `if` inside an `if` or `else`.
+  - No loop inside an `if` or `else`.
+  - No `try/except` inside a loop or inside another `try/except`.
+  - A loop may hold one level of `if`/`else` (not an `if` inside that `if`)
+    and at most one inner loop. The inner loop's body holds no further block
+    (no `if`, `try`, or loop).
+  - A `try` may hold a loop and one level of `if`/`else`.
 - No duplication; one decision lives in one place. Do not merge code that only
   looks alike but changes for different reasons.
 
@@ -119,9 +144,13 @@ library bug, a required call order) with no comment saying so.
 - *(house)* Validate and parse external data once where it enters; inside, trust it.
 
 ## 8. Classes (ch. 10)
-- Small by responsibility, not by line count. SRP: describe the class in one
+- Small by responsibility first (the house line cap below also applies). SRP: describe the class in one
   sentence without "and". A class that grew a second reason to change in this
   diff needs splitting.
+- *(house)* A class has at most 100 lines of code, counted as for a function
+  but from the line after the class header (its decorators, `class` line, and
+  base list) to its end, so method signatures and decorators count. This includes test classes, models, and schemas, and it
+  wins over the "minimize the number of classes" heuristic in section 9.
 - High cohesion: methods use most of the instance variables. When a few
   methods use a few variables, extract a class.
 - LSP: a subclass or override must not narrow accepted input, add new
